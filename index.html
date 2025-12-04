@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kareem Ahmed Fawzy - Interactive CV</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<style>
+    body {
+        margin:0;
+        padding:0;
+        font-family: Arial, sans-serif;
+        background:#02050a;
+        color:#fff;
+        overflow-x:hidden;
+    }
+    .container {
+        width:90%;
+        margin:auto;
+        padding:20px;
+        display:flex;
+        flex-wrap:wrap;
+        gap:20px;
+        justify-content:center;
+    }
+    .card {
+        background: rgba(255,255,255,0.05);
+        border:1px solid #0ff;
+        border-radius:15px;
+        padding:20px;
+        width:300px;
+        box-shadow:0 0 15px #0ff;
+        transition:0.3s ease;
+        position:relative;
+    }
+    .card:hover {
+        box-shadow:0 0 30px #0ff, 0 0 50px #0ff;
+        transform: translateY(-5px);
+    }
+    .section-title {
+        font-size:22px;
+        text-shadow:0 0 10px #0ff;
+        margin-bottom:15px;
+    }
+    img.profile {
+        width:150px;
+        border-radius:50%;
+        box-shadow:0 0 20px #0ff;
+        transition:0.3s;
+        display:block;
+        margin:auto;
+    }
+    img.profile:hover {
+        transform: scale(1.05);
+        box-shadow:0 0 30px #0ff, 0 0 50px #0ff;
+    }
+    ul {list-style:none; padding:0;}
+    li {margin:5px 0;}
+    .social a {
+        display:inline-block;
+        margin:5px;
+        color:#0ff;
+        font-size:20px;
+        transition:0.3s;
+    }
+    .social a:hover {color:#fff;}
+    .hobbies span {
+        display:inline-block;
+        background: rgba(0,255,255,0.2);
+        color:#0ff;
+        padding:5px 10px;
+        margin:3px;
+        border-radius:10px;
+        text-shadow:0 0 5px #0ff;
+        transition:0.3s;
+    }
+    .hobbies span:hover {
+        transform:scale(1.1);
+        box-shadow:0 0 20px #0ff;
+    }
+    /* 3D canvas */
+    #threejs-canvas {
+        position:fixed;
+        top:20px;
+        right:20px;
+        width:150px;
+        height:150px;
+        z-index:100;
+    }
+</style>
+</head>
+<body>
+
+<!-- 3D Object -->
+<canvas id="threejs-canvas"></canvas>
+
+<div class="container">
+    <!-- Header / Profile -->
+    <div class="card" style="flex-basis:75%; display:flex; align-items:center; gap:20px;">
+     <!-- Profile Picture -->
+     <img src="kareem.jpg" alt="Profile Picture" class="profile" style="width:300px; height:300px; border-radius:20px; box-shadow:0 0 30px #0ff;">
+
+     <!-- Text Info -->
+     <div style="flex:1;">
+      <div class="section-title"><h1> 𓄂  KEMØ 𓆪 𖤍⠀❖</h1></div>
+        <h3> Kareem Ahmed Fawzy | IT (Network Security)</h3>
+        <p> IT Student · 19 🥀 · Menoufia - Ashmoun - Egypt</p>
+     </div>
+    </div>
+
+
+    <!-- Education & Courses -->
+    <div class="card">
+      <div class="section-title">Education & Courses</div>
+       <ul>
+        <li><i class="fas fa-graduation-cap" style="color:#00ffff; text-shadow:0 0 8px #00ffff; margin-right:8px;"></i>Information Technology (Networks)</li><br>
+        <li><i class="fas fa-certificate" style="color:#ff00ff; text-shadow:0 0 8px #ff00ff; margin-right:8px;"></i>CCNA Security Certification</li><br>
+        <li><i class="fas fa-code" style="color:#00ff00; text-shadow:0 0 8px #00ff00; margin-right:8px;"></i>C / C++</li><br>
+        <li><i class="fab fa-python" style="color:#ffd700; text-shadow:0 0 8px #ffd700; margin-right:8px;"></i>Python</li><br>
+        <li><i class="fas fa-laptop-code" style="color:#ff4500; text-shadow:0 0 8px #ff4500; margin-right:8px;"></i>IT</li><br>
+        <li><i class="fab fa-html5" style="color:#ff6347; text-shadow:0 0 8px #ff6347; margin-right:8px;"></i>HTML / CSS / JS</li><br>
+        <li><i class="fas fa-book" style="color:#00ffff; text-shadow:0 0 8px #00ffff; margin-right:8px;"></i>CS50</li><br>
+        <li><i class="fas fa-shield-alt" style="color:#1e90ff; text-shadow:0 0 8px #1e90ff; margin-right:8px;"></i>Cybersecurity</li><br>
+        <li><i class="fas fa-microchip" style="color:#adff2f; text-shadow:0 0 8px #adff2f; margin-right:8px;"></i>IoT and Arduino Projects</li><br>
+        <li><i class="fas fa-database" style="color:#ff1493; text-shadow:0 0 8px #ff1493; margin-right:8px;"></i>Databases</li><br>
+        <li><i class="fas fa-cogs" style="color:#00fa9a; text-shadow:0 0 8px #00fa9a; margin-right:8px;"></i>Digital Engineering</li><br>
+        <li><i class="fas fa-file-word" style="color:#1e90ff; text-shadow:0 0 8px #1e90ff; margin-right:8px;"></i>Microsoft Office (Word, Excel)</li><br>
+       </ul>
+    </div>
+
+
+
+    <!-- Technical Skills -->
+    <div class="card">
+     <div class="section-title">Technical Skills</div>
+       <ul>
+        <li><i class="fas fa-network-wired" style="color:#00ffff; text-shadow:0 0 8px #00ffff; margin-right:8px;"></i> Network Security (LAN/WAN Setup)</li><br>
+        <li><i class="fas fa-shield-alt" style="color:#ff4500; text-shadow:0 0 8px #ff4500; margin-right:8px;"></i> Firewall Configuration</li><br>
+        <li><i class="fas fa-certificate" style="color:#ff00ff; text-shadow:0 0 8px #ff00ff; margin-right:8px;"></i> CCNA Security Knowledge</li><br>
+        <li><i class="fas fa-project-diagram" style="color:#1e90ff; text-shadow:0 0 8px #1e90ff; margin-right:8px;"></i> Network Simulation</li><br>
+        <li><i class="fas fa-code" style="color:#00ff00; text-shadow:0 0 8px #00ff00; margin-right:8px;"></i> Programming : C, C++, Python, HTML/CSS/JS</li><br>
+        <li><i class="fas fa-microchip" style="color:#adff2f; text-shadow:0 0 8px #adff2f; margin-right:8px;"></i> IoT Programming</li><br>
+       </ul>
+    </div>
+
+
+    <!-- Projects -->
+    <div class="card">
+      <div class="section-title">Projects / Systems</div>
+      <ul>
+        <li><i class="fas fa-university" style="color:#00ffff; text-shadow:0 0 8px #00ffff; margin-right:8px;"></i> Banking System / ATM System</li><br>
+        <li><i class="fas fa-globe" style="color:#ff4500; text-shadow:0 0 8px #ff4500; margin-right:8px;"></i> Website Development (I designed this website)</li><br>
+        <li><i class="fas fa-home" style="color:#ff00ff; text-shadow:0 0 8px #ff00ff; margin-right:8px;"></i> Smart Home Automation with IoT Technology</li><br>
+        <li><i class="fas fa-network-wired" style="color:#1e90ff; text-shadow:0 0 8px #1e90ff; margin-right:8px;"></i> Network Security Lab Simulation</li><br>
+        <li><i class="fas fa-microchip" style="color:#adff2f; text-shadow:0 0 8px #adff2f; margin-right:8px;"></i> IoT Sensor Monitoring System</li><br>
+        <li><i class="fas fa-tasks" style="color:#ff6347; text-shadow:0 0 8px #ff6347; margin-right:8px;"></i> Small Projects</li><br>
+      </ul>
+    </div>
+
+
+    <!-- Hobbies & Interests -->
+    <div class="card">
+        <div class="section-title">Hobbies & Interests</div>
+        <div class="hobbies">
+            <span>Gaming 🎮</span>
+            <span>Watching Anime 🎬</span>
+            <span>Tech Exploration 🖥️</span>
+            <span>Networking Projects 🌐</span>
+            <span>Programming / Coding 💻</span>
+            <span>Reading / Self-learning 📚</span>
+        </div>
+    </div>
+
+    <!-- Social Links -->
+    <div class="card">
+       <div class="section-title">Social Links</div>
+      <div class="social">
+
+        <!-- Facebook -->
+        <a href="https://www.facebook.com/krieem.ahmed">
+            <i class="fab fa-facebook" 
+               style="color:#1877F2; text-shadow:0 0 10px #1877F2; margin:6px;"></i>
+        </a>
+
+        <!-- LinkedIn -->
+        <a href="https://www.linkedin.com/in/kariem-ahmed-749553358/">
+            <i class="fab fa-linkedin" 
+               style="color:#0A66C2; text-shadow:0 0 10px #0A66C2; margin:6px;"></i>
+        </a>
+
+        <!-- Instagram -->
+        <a href="https://www.instagram.com/kemo_maser">
+            <i class="fab fa-instagram" 
+               style="color:#E1306C; text-shadow:0 0 10px #E1306C; margin:6px;"></i>
+        </a>
+
+        <!-- Threads -->
+        <a href="https://www.threads.net/@kemo_maser">
+            <i class="fab fa-threads" 
+               style="color:#ffffff; text-shadow:0 0 10px #ffffff; margin:6px;"></i>
+        </a>
+
+        <!-- Telegram -->
+        <a href="https://t.me/01032751749">
+            <i class="fab fa-telegram" 
+               style="color:#0088cc; text-shadow:0 0 10px #0088cc; margin:6px;"></i>
+        </a>
+
+      </div>
+    </div>
+
+
+    <!-- Contact -->
+    <div class="card">
+      <div class="section-title">Contact</div>
+        <ul class="contact">
+
+         <li>
+             <i class="fas fa-phone" 
+                style="color:#00ffff; text-shadow:0 0 8px #00ffff; margin-right:8px;"></i>
+             01032751749 / 01067450133
+         </li>
+              <br>
+         <li>
+             <i class="fab fa-whatsapp" 
+                style="color:#25D366; text-shadow:0 0 8px #25D366; margin-right:8px;"></i>
+             01032751749
+         </li>
+
+        </ul>
+    </div>
+
+
+</div>
+
+<!-- Three.js for 3D Object -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/three.min.js"></script>
+<script>
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(75, 1, 0.1, 1000);
+    const renderer = new THREE.WebGLRenderer({canvas:document.getElementById('threejs-canvas'), alpha:true});
+    renderer.setSize(150,150);
+
+    const geometry = new THREE.TetrahedronGeometry(1); // شكل هرم 3D
+    const material = new THREE.MeshBasicMaterial({color:0x00ffff, wireframe:true});
+    const pyramid = new THREE.Mesh(geometry, material);
+    scene.add(pyramid);
+
+    camera.position.z =5;
+
+    function animate(){
+        requestAnimationFrame(animate);
+        pyramid.rotation.x +=0.01;
+        pyramid.rotation.y +=0.01;
+        renderer.render(scene, camera);
+    }
+    animate();
+</script>
+
+</body>
+</html>
